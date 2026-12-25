@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:8
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: delivery
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORT:?Bitte .env anlegen, siehe .env.example}
+    volumes:
+      - daten:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 20
+  server:
+    build: ./server
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: mongodb://delivery:${MONGO_PASSWORT}@mongo:27017
+      JWT_SECRET: ${JWT_SECRET:?Bitte .env anlegen, siehe .env.example}
+      DEMO_PASSWORT: ${DEMO_PASSWORT:-}
+    ports:
+      - "127.0.0.1:4000:4000"
+volumes:
+  daten:

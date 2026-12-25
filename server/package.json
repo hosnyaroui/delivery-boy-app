@@ -1,0 +1,21 @@
+{
+  "name": "delivery-boy-server",
+  "version": "2.0.0",
+  "description": "REST-Schnittstelle für die Delivery-Boy-App",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^8.0.0"
+  }
+}
